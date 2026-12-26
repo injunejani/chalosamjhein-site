@@ -1,0 +1,16 @@
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-900.woff2) format("woff2");font-weight:900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2d1b69;color:#1d1433;font:600 17px/1.6 Nunito,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top a{color:#fff;text-decoration:none;font:400 26px/1 "Lilita One",sans-serif}
+.top a b{font-weight:400;color:#ffc233}
+.top a.back{font:900 15px Nunito,sans-serif;text-decoration:underline}
+article{background:#fff;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 7px 0 rgba(0,0,0,.22)}
+h1{font:400 clamp(34px,6vw,46px)/1.05 "Lilita One",sans-serif;margin:0 0 6px}
+h2{font:400 24px/1.1 "Lilita One",sans-serif;margin:26px 0 6px}
+p,li{max-width:66ch}
+.date{color:#6a5f86;margin:0}
+a{color:#5b2ce0}

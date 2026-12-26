@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verdictly: famous business moments, your verdict</title>
+<meta name="description" content="Verdictly is a free daily game. Step into a famous moment from business history, make your call in 30 seconds, then see how the story went.">
+<meta name="claude:search" content="Verdictly website: a free daily business decision game in bright, chunky colours. Players step into a famous moment from company history, pick one of three answers before a timer runs out, then see how the story went, with stars, a badge and a lesson. Below the game: how it works, the cases, and the small print.">
+<meta property="og:title" content="Verdictly">
+<meta property="og:description" content="Famous business moments. Your verdict. A free daily game.">
+<meta property="og:image" content="https://injunejani.github.io/chalosamjhein-site/verdictly/og.png">
+<meta name="theme-color" content="#2d1b69">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-900.woff2) format("woff2");font-weight:900;font-display:swap}
+/* site */
+.site{display:grid;gap:22px;max-width:760px;margin:0 auto;padding:8px max(4vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 36px) max(4vw,16px,env(safe-area-inset-left,0px))}
+body.playing .site{display:none}
+.site h2{font:400 clamp(30px,6vw,42px)/1.05 "Lilita One",sans-serif;margin:0;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how div{background:#fff;color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.2);display:grid;gap:6px;align-content:start}
+.how b{font:400 40px/1 "Lilita One",sans-serif}
+.how div:nth-child(1) b{color:#ff6b4a}.how div:nth-child(2) b{color:#c48d00}.how div:nth-child(3) b{color:#12a4a0}
+.how h3{font:400 22px/1.05 "Lilita One",sans-serif;margin:0}
+.how p{margin:0;font-size:15px;color:#5b5373}
+@media(max-width:620px){.how{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{background:rgba(0,0,0,.25);border-radius:999px;padding:10px 16px;font-weight:900}
+.cos{display:flex;flex-wrap:wrap;gap:8px}
+.cos span{background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:900;font-size:15px}
+.cos i{font-style:normal;color:#7a43ff;margin-left:6px}
+.foot{border-top:2px solid rgba(255,255,255,.2);padding-top:18px;font-size:14px;display:grid;gap:8px}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:#fff;font-weight:900}
+.foot p{margin:0;opacity:.85}
+</style>
+
+<style>
+:root{color-scheme:dark;--ink:#1d1433;--paper:#fff;--sun:#ffd23f;--sunD:#d9a400;--bg:#2d1b69}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--bg);transition:background-color .5s}
+body{background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.13) 0 90px,transparent 91px),radial-gradient(circle at 92% 70%,rgba(255,255,255,.1) 0 160px,transparent 161px),radial-gradient(circle at 40% 105%,rgba(0,0,0,.18) 0 260px,transparent 261px),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 18px,transparent 18px 36px)}
+h1,h2,h3,.lil{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px));display:grid;gap:18px}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font:400 26px/1 "Lilita One",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.logo b{font-weight:400;color:var(--sun)}
+.chips{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border:0;border-radius:999px;padding:0 14px;min-height:44px;font-weight:900;font-size:15px}
+.chip svg{flex:none}
+/* chunky buttons */
+.big{border:0;border-radius:18px;font:400 26px/1 "Lilita One",sans-serif;padding:20px 26px;min-height:64px;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 var(--sunD);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sunD)}
+.soft{border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:900;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.soft:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.ghost{border:0;background:transparent;color:#fff;text-decoration:underline;font-weight:800;min-height:44px}
+/* intro */
+.hero{display:grid;justify-items:center;text-align:center;gap:10px;padding-top:6px}
+.fan{position:relative;width:min(100%,380px);height:200px;margin-bottom:46px}
+.fc{position:absolute;left:50%;bottom:0;width:120px;height:170px;margin-left:-60px;border-radius:16px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);transform-origin:50% 120%;display:grid;place-items:center;overflow:hidden}
+.fc i{position:absolute;inset:0 0 auto;height:72px}
+.fc b{position:relative;margin-top:60px;font:400 30px/1 "Lilita One",sans-serif;color:var(--ink)}
+.hero h1{font-size:clamp(54px,13vw,86px);text-shadow:0 5px 0 rgba(0,0,0,.25)}
+.hero p{margin:0;font-size:18px;opacity:.92}
+.player{background:#fff;color:var(--ink);border-radius:20px;padding:14px;display:grid;gap:12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.prow{display:flex;gap:12px;align-items:center}
+.prow b{display:block;font:400 24px/1.05 "Lilita One",sans-serif}
+.prow span{font-size:14px;color:#5b5373}
+.embs{display:flex;gap:6px;flex-wrap:wrap}
+select{font:800 16px Nunito,sans-serif;min-height:48px;border-radius:14px;border:3px solid #e6e1f2;background:#f7f5fd;color:var(--ink);padding:0 10px}
+.eb{border:3px solid transparent;border-radius:14px;background:none;padding:2px;min-width:46px;min-height:46px}
+.eb.on{border-color:var(--ink)}
+.prow2{display:flex;gap:10px;flex-wrap:wrap}
+.prow2 .soft{background:#f0ecfa}
+.prow2 .big{font-size:20px;padding:12px 18px;min-height:48px}
+.shelf h3{font-size:24px;margin-bottom:10px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.tile{flex:none;scroll-snap-align:start;width:150px;border:0;border-radius:18px;background:#fff;color:var(--ink);text-align:left;padding:0;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.tile i{display:block;height:70px}
+.tile div{padding:10px 12px 12px}
+.tile b{display:block;font:400 22px/1 "Lilita One",sans-serif}
+.tile span{font-size:13px;color:#5b5373;font-weight:800}
+.stars{color:#f5a700;letter-spacing:1px}
+.small{font-size:13px;opacity:.85;margin:0}
+.small a{color:inherit}
+details.small summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900}
+details.small p{margin:6px 0}
+/* play */
+.timer{height:16px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;border-radius:999px;background:var(--sun);transition:width 1s linear,background .3s}
+.timer.hot i{background:#ff4d4d}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.secs{font:400 30px/1 "Lilita One",sans-serif}
+.qcard{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 7px 0 rgba(0,0,0,.22)}
+.scene{display:block;width:100%;height:auto}
+.qbody{padding:14px 18px 18px;display:grid;gap:6px}
+.who{font-weight:900;font-size:14px;color:#6a5f86}
+.year{font:400 48px/1 "Lilita One",sans-serif}
+.qbody p{margin:0}
+.ask{font:400 clamp(26px,5vw,34px)/1.05 "Lilita One",sans-serif;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.25);margin:4px 0 0}
+.ans{display:grid;gap:12px}
+.a{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:14px;text-align:left;border:0;border-radius:18px;padding:14px 16px;min-height:76px;color:#fff;font-weight:900;font-size:18px;line-height:1.25;transition:transform .08s,box-shadow .08s}
+.a:active{transform:translateY(5px)}
+.a .sh{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.a0{background:#ff6b4a;box-shadow:0 6px 0 #c4442a}.a1{background:#ffc233;color:#1d1433;box-shadow:0 6px 0 #c48d00}.a2{background:#12a4a0;box-shadow:0 6px 0 #0a6f6c}
+.a .sh{font:400 30px/1 "Lilita One",sans-serif}.a1 .sh{background:rgba(29,20,51,.12)}
+.a0:active{box-shadow:0 1px 0 #c4442a}.a1:active{box-shadow:0 1px 0 #c48d00}.a2:active{box-shadow:0 1px 0 #0a6f6c}
+/* reveal */
+.paper{background:#fbf7ee;color:#18120a;border-radius:8px;padding:16px 18px;box-shadow:0 7px 0 rgba(0,0,0,.25);transform:rotate(-1deg)}
+.mast{display:flex;justify-content:space-between;border-bottom:3px double #18120a;padding-bottom:6px;font-weight:900;font-size:13px}
+.mast b{font:400 22px/1 "Lilita One",sans-serif}
+.head{font:400 clamp(30px,6vw,44px)/1 "Lilita One",sans-serif;margin:10px 0 6px;text-transform:none}
+.paper p{margin:0;font-size:15px}
+.res{background:#fff;color:var(--ink);border-radius:22px;padding:18px;display:grid;justify-items:center;text-align:center;gap:6px;box-shadow:0 7px 0 rgba(0,0,0,.22)}
+.bigstars{display:flex;gap:6px}
+.bigstars svg{width:56px;height:56px}
+.badge{font:400 30px/1.05 "Lilita One",sans-serif}
+.res p{margin:0;color:#5b5373;font-weight:800}
+.pts{font:400 20px/1 "Lilita One",sans-serif;color:#7a43ff}
+.steps{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;background:rgba(0,0,0,.22);border-radius:16px;padding:10px 12px}
+.st b{font:400 24px/1 "Lilita One",sans-serif;color:var(--sun)}
+.st p{margin:0}
+.paths{display:grid;gap:10px;margin-top:10px}
+.pt{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;display:grid;gap:4px;border-left:10px solid #ccc}
+.pt.real{border-left-color:#14a35b}.pt.me{box-shadow:0 0 0 4px var(--sun)}
+.pt b{font:400 20px/1.05 "Lilita One",sans-serif}
+.pt span{font-size:14px;color:#5b5373}
+.lesson{text-align:center;font:400 clamp(26px,5vw,34px)/1.05 "Lilita One",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.25);margin:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns .big{font-size:22px}
+.sharebox{white-space:pre-wrap;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin:0}
+/* leaderboard */
+.pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center}
+.pod div{display:grid;justify-items:center;gap:4px}
+.pod .blk{width:100%;border-radius:14px 14px 0 0;background:#fff;color:var(--ink);font:400 34px/1 "Lilita One",sans-serif;display:grid;place-items:center}
+.pod .nm{font-weight:900;font-size:14px;overflow-wrap:anywhere}
+.list{background:#fff;color:var(--ink);border-radius:20px;padding:6px 12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.lr{display:grid;grid-template-columns:34px 40px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid #f0ecfa}
+.lr:last-child{border:0}
+.lr.you{background:#fff6cf;border-radius:10px}
+.lr .rk,.lr .sc{font:400 22px/1 "Lilita One",sans-serif}
+.lr .sc{color:#7a43ff}
+.lr .nm{font-weight:900;overflow-wrap:anywhere}
+.list p{margin:10px 0}
+/* confetti */
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:20;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1) both}.pop2{animation:pop .35s .1s cubic-bezier(.3,1.6,.6,1) both}.pop3{animation:pop .35s .2s cubic-bezier(.3,1.6,.6,1) both}.pop4{animation:pop .35s .3s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.fc{animation:fan .6s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes fan{from{transform:rotate(0) translateY(30px);opacity:0}}
+.bigstars svg{animation:pop .4s cubic-bezier(.3,1.8,.6,1) both}
+.cf{animation:fall 2.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.big.pulse{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.04)}}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
+
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"><p>Loading Verdictly…</p></main>
+<div class="site" id="site">
+<section><h2>How it works</h2></section>
+<div class="how">
+<div><b>1</b><h3>Step into the moment</h3><p>A real year, a real company, a real choice. Two lines tell you what is on the table.</p></div>
+<div><b>2</b><h3>Make your call</h3><p>A, B or C. You have 30 seconds before the clock runs out.</p></div>
+<div><b>3</b><h3>See how it went</h3><p>The front page of how the story went, your stars, your badge and one lesson to keep.</p></div>
+</div>
+<section><h2>Two minutes a day</h2></section>
+<div class="facts"><span>Free to play</span><span>No sign-up, no email</span><span>5 calls a day</span><span>New cases every week</span></div>
+<section><h2>The cases</h2></section>
+<div class="cos" id="cos"></div>
+<footer class="foot">
+<nav><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a></nav>
+<p>Verdictly is a game for fun. Stories are short, simplified retellings of widely published history and may contain mistakes. Not business, financial, legal or investment advice.</p>
+<p>Company names are used only to tell public history. Verdictly is not affiliated with, endorsed by or connected to any company or person named. All trade marks belong to their owners.</p>
+<p>&copy; 2026 Verdictly</p>
+</footer>
+</div>
+
+
+<script>
+{
+const CASES=[
+{id:"nokia",co:"Nokia",year:"2011",col:"#0f8b8d",role:"You are Nokia's new CEO",
+brief:"iPhones and Android phones are eating your sales. Your own phone system looks old. Pick one bet.",
+ask:"Which platform?",
+opts:[
+{t:"Switch to Google's Android",s:7,badge:"Joined the crowd",note:"Our guess: fast sales, but a price war with Samsung."},
+{t:"Team up with Microsoft's Windows Phone",s:3,badge:"Bet on the outsider",note:"Nokia chose this. Too few apps, too few buyers.",real:true},
+{t:"Keep building your own system",s:2,badge:"Stayed proud",note:"Our guess: alone against two giants, it sinks faster."}],
+head:"Nokia to sell its phone business to Microsoft",hy:"2013",
+after:[["2011","Nokia picks Windows Phone."],["2013","Sales keep falling. Nokia agrees to sell its phone business to Microsoft."],["2014","The deal closes."]],
+lesson:"Join the platform customers already love.",src:"https://en.wikipedia.org/wiki/Nokia"},
+{id:"apple",co:"Apple",year:"1997",col:"#6a4cff",role:"You are running Apple",
+brief:"You're losing money. Your biggest rival, Microsoft, offers $150 million and 5 more years of Office for Mac.",
+ask:"Shake the rival's hand?",
+opts:[
+{t:"Take the deal",s:9,badge:"Swallowed pride",note:"Apple took it. The signal mattered more than the money.",real:true},
+{t:"Refuse and go it alone",s:2,badge:"Too proud to bend",note:"Our guess: customers lose faith and leave."},
+{t:"Look for someone to buy Apple",s:3,badge:"Exit seeker",note:"Our guess: jobs saved, independence gone."}],
+head:"Apple is back in profit",hy:"1998",
+after:[["1997","The deal is announced on stage. Some of the crowd boos."],["1998","The iMac launches. Apple returns to profit."],["2001","The iPod arrives."]],
+lesson:"Sometimes your rival is your lifeline.",src:"https://en.wikipedia.org/wiki/History_of_Apple_Inc."},
+{id:"lego",co:"LEGO",year:"2004",col:"#f07800",role:"You are steering LEGO",
+brief:"Theme parks, video games, clothes, hundreds of new toys. The money is running out fast.",
+ask:"Grow, shrink or sell?",
+opts:[
+{t:"Launch even more products",s:2,badge:"Doubled down",note:"Our guess: more complexity burns the last cash."},
+{t:"Cut back hard to the core bricks",s:9,badge:"Back to basics",note:"LEGO did this, cutting parts and product lines.",real:true},
+{t:"Sell the company",s:3,badge:"Cashed out",note:"Our guess: the brand lives on, in someone else's hands."}],
+head:"LEGO returns to profit",hy:"Later",
+after:[["2004","A new CEO cuts parts and product lines."],["2005","Most of the Legoland parks are sold."],["Later","LEGO grows into the world's largest toymaker by sales."]],
+lesson:"Fewer things, done better.",src:"https://en.wikipedia.org/wiki/The_Lego_Group"},
+{id:"kodak",co:"Kodak",year:"1975",col:"#1f6fe5",role:"You run Kodak",
+brief:"An engineer shows you a toaster-sized camera that needs no film. But film is your money machine.",
+ask:"What do you do with it?",
+opts:[
+{t:"Go all in on digital",s:9,badge:"Ate your own lunch",note:"Our guess: painful at first, then you own digital photos."},
+{t:"Hide it to protect film",s:1,badge:"Guarded the vault",note:"Our guess: this only delays the end."},
+{t:"Research quietly, keep film first",s:4,badge:"One foot in",note:"Closest to what Kodak did. Film stayed the core.",real:true}],
+head:"Kodak files for bankruptcy protection",hy:"2012",
+after:[["1975","The first digital camera prototype is built at Kodak."],["1990s","Kodak sells digital cameras, but film stays the core."],["2012","Kodak files for bankruptcy protection."]],
+lesson:"Inventing the future isn't the same as betting on it.",src:"https://en.wikipedia.org/wiki/Kodak"},
+{id:"blockbuster",co:"Blockbuster",year:"2000",col:"#e8336a",role:"You run Blockbuster",
+brief:"Thousands of video rental shops. A tiny DVD-by-post startup called Netflix offers to sell itself to you for $50 million.",
+ask:"Do you buy?",
+opts:[
+{t:"Buy Netflix",s:9,badge:"Saw the future",note:"Our guess: you own streaming early, if you don't smother it."},
+{t:"Say no, focus on the shops",s:2,badge:"Played it safe",note:"Blockbuster did this.",real:true},
+{t:"Say no, build your own online service",s:6,badge:"Right idea, wrong speed",note:"Blockbuster did this too, but only in 2004."}],
+head:"Blockbuster files for bankruptcy",hy:"2010",
+after:[["2000","Blockbuster turns the offer down."],["2004","Blockbuster Online launches."],["2010","Blockbuster files for bankruptcy. Netflix becomes the biggest streaming service."]],
+lesson:"Today's cheap threat is tomorrow's expensive one.",src:"https://en.wikipedia.org/wiki/Blockbuster_(retailer)"},
+{id:"youtube",co:"Google",year:"2006",col:"#3a7d44",role:"You run Google",
+brief:"A young video site called YouTube is exploding. Your own Google Video is far behind. YouTube is for sale for $1.65 billion.",
+ask:"Buy it?",
+opts:[
+{t:"Buy YouTube",s:9,badge:"Bought the future",note:"Google did this in October 2006.",real:true},
+{t:"Keep building Google Video",s:3,badge:"Went it alone",note:"Our guess: stuck behind a faster rival."},
+{t:"Wait for the price to drop",s:2,badge:"Waited too long",note:"Our guess: someone else buys it."}],
+head:"Google buys YouTube for $1.65 billion",hy:"2006",
+after:[["2006","Google buys YouTube."],["Later","YouTube grows into the world's biggest video site."]],
+lesson:"If you can't catch them, maybe buy them.",src:"https://en.wikipedia.org/wiki/YouTube"},
+{id:"newcoke",co:"Coca-Cola",year:"1985",col:"#c62839",role:"You run Coca-Cola",
+brief:"Your rival keeps winning blind taste tests. Your scientists have a sweeter new formula that beats it.",
+ask:"Change the famous recipe?",
+opts:[
+{t:"Replace the old formula",s:2,badge:"Fixed what wasn't broken",note:"Coca-Cola did this in April 1985.",real:true},
+{t:"Launch the new taste as an extra drink",s:8,badge:"Best of both",note:"Our guess: new fans, no angry old ones."},
+{t:"Change nothing",s:6,badge:"Steady classic",note:"Our guess: safe, but the taste-test worry stays."}],
+head:"The original Coca-Cola is back",hy:"1985",
+after:[["Apr 1985","New Coke replaces the original formula."],["Jul 1985","After a public outcry, the original returns as Coca-Cola Classic."]],
+lesson:"People don't just buy a taste. They buy a feeling.",src:"https://en.wikipedia.org/wiki/New_Coke"},
+{id:"insta",co:"Facebook",year:"2012",col:"#b5179e",role:"You run Facebook",
+brief:"A tiny photo app with 13 staff and no revenue is booming on phones. It wants about $1 billion.",
+ask:"Pay $1 billion?",
+opts:[
+{t:"Buy it",s:9,badge:"Bought the rocket",note:"Facebook agreed this in April 2012.",real:true},
+{t:"Copy its features yourself",s:4,badge:"Copycat",note:"Our guess: you might catch up, or not."},
+{t:"Ignore it, it's just a filter app",s:1,badge:"Missed the rocket",note:"Our guess: a rival grows on phones."}],
+head:"Facebook buys Instagram for $1 billion",hy:"2012",
+after:[["2012","Facebook agrees to buy Instagram for about $1 billion."],["Later","Instagram grows past a billion users."]],
+lesson:"Small today can be huge tomorrow.",src:"https://en.wikipedia.org/wiki/Instagram"},
+{id:"yahoo",co:"Yahoo",year:"2008",col:"#5b2c83",role:"You run Yahoo",
+brief:"Microsoft offers to buy your company for about $44.6 billion. Your board thinks Yahoo is worth more.",
+ask:"Sell?",
+opts:[
+{t:"Accept the offer",s:8,badge:"Took the money",note:"Our guess: shareholders get a rich price."},
+{t:"Reject it, stay independent",s:2,badge:"Held out",note:"Yahoo's board rejected it.",real:true},
+{t:"Demand more, walk if refused",s:5,badge:"Played hardball",note:"Our guess: maybe more money, maybe no deal."}],
+head:"Verizon buys Yahoo's core business",hy:"2017",
+after:[["2008","Yahoo rejects the offer. Microsoft walks away."],["2017","Verizon buys Yahoo's core business for about $4.5 billion."]],
+lesson:"A great offer may not come twice.",src:"https://en.wikipedia.org/wiki/Yahoo!"},
+{id:"prime",co:"Amazon",year:"2005",col:"#0b6e4f",role:"You run Amazon",
+brief:"Shipping costs scare shoppers away. One idea: a yearly fee for unlimited fast delivery. It could lose a lot of money.",
+ask:"Launch it?",
+opts:[
+{t:"Launch a yearly fast-shipping club",s:9,badge:"Built the habit",note:"Amazon launched Prime in 2005 at $79 a year.",real:true},
+{t:"Free shipping only on big orders",s:4,badge:"Played it safe",note:"Our guess: steady, but no loyalty boost."},
+{t:"Raise prices to cover shipping",s:1,badge:"Scared them off",note:"Our guess: shoppers go elsewhere."}],
+head:"Prime becomes a habit",hy:"Later",
+after:[["2005","Amazon launches Prime: two-day shipping for $79 a year."],["Later","Prime grows past 200 million members."]],
+lesson:"Make coming back the easy choice.",src:"https://en.wikipedia.org/wiki/Amazon_Prime"},
+{id:"coffee",co:"Starbucks",year:"2008",col:"#8a5a2b",role:"You're back as Starbucks CEO",
+brief:"Sales are slipping and the coffee feels rushed. Wild idea: close every US store for an afternoon to retrain staff.",
+ask:"Do it?",
+opts:[
+{t:"Close every US store to retrain",s:8,badge:"Bold reset",note:"Starbucks did this in February 2008.",real:true},
+{t:"Run a big discount campaign",s:3,badge:"Cheap fix",note:"Our guess: sales up briefly, brand down."},
+{t:"Retrain quietly, store by store",s:5,badge:"Slow and steady",note:"Our guess: it works, but nobody notices."}],
+head:"Starbucks shuts its US stores for coffee lessons",hy:"2008",
+after:[["2008","About 7,000 US stores close for three hours of training."],["Later","Starbucks returns to growth."]],
+lesson:"Sometimes you stop everything to fix the basics.",src:"https://en.wikipedia.org/wiki/Starbucks"},
+{id:"wii",co:"Nintendo",year:"2006",col:"#c2410c",role:"You run Nintendo",
+brief:"Rivals are racing to build the most powerful console. You could join the race, or build something simpler and cheaper.",
+ask:"What do you build?",
+opts:[
+{t:"The most powerful console ever",s:3,badge:"Joined the arms race",note:"Our guess: expensive, and up against giants."},
+{t:"A cheaper console with motion controls",s:9,badge:"Changed the game",note:"Nintendo did this with the Wii.",real:true},
+{t:"Stop making consoles, just games",s:4,badge:"Left the hardware",note:"Our guess: safer, but smaller."}],
+head:"Wii passes 100 million sold",hy:"Later",
+after:[["2006","Nintendo launches the Wii with motion controls."],["Later","The Wii sells over 100 million units worldwide."]],
+lesson:"You don't have to win everyone else's race.",src:"https://en.wikipedia.org/wiki/Wii"},
+{id:"qwikster",co:"Netflix",year:"2011",col:"#9b2d5c",role:"You run Netflix",
+brief:"Streaming is the future, DVDs by post are the past. You want to split them into two services with two separate bills.",
+ask:"Split the company?",
+opts:[
+{t:"Split now, DVDs get a new brand",s:2,badge:"Too fast, too soon",note:"Netflix announced this, then dropped it within weeks.",real:true},
+{t:"Keep one service, change slowly",s:8,badge:"Steady hand",note:"Our guess: fewer angry customers."},
+{t:"Drop DVDs overnight",s:3,badge:"Burned the bridge",note:"Our guess: loyal DVD fans leave at once."}],
+head:"Netflix drops plan to split off DVDs",hy:"2011",
+after:[["Sep 2011","Netflix announces a separate DVD service called Qwikster."],["Oct 2011","Weeks later, Netflix drops the plan."],["2011","After a price rise and the split plan, Netflix reports losing about 800,000 US subscribers in a quarter."]],
+lesson:"Right direction, but bring customers with you.",src:"https://en.wikipedia.org/wiki/Qwikster"}];
+const BGS=(a,b)=>`<rect width="360" height="170" fill="${a}"/><circle cx="300" cy="42" r="56" fill="${b}"/><rect y="138" width="360" height="32" fill="${b}"/>`;
+const SH=(x,y,w,h,r)=>`<rect x="${x+5}" y="${y+6}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".1"/>`;
+
+const keys=[...Array(12)].map((_,i)=>`<rect x="${10+(i%3)*13}" y="${52+Math.floor(i/3)*12}" width="10" height="8" rx="2" fill="#5a6270"/>`).join('');
+const ILL={
+nokia:`<rect width="360" height="170" fill="#dff4f3"/><circle cx="300" cy="40" r="60" fill="#c6ecea"/><rect y="138" width="360" height="32" fill="#bfe6e4"/><g transform="translate(70 26)"><rect x="4" y="6" width="58" height="114" rx="14" fill="#000" opacity=".12"/><rect width="58" height="114" rx="14" fill="#2b2f36"/><rect x="9" y="10" width="40" height="34" rx="4" fill="#9be7e9"/><rect x="9" y="10" width="20" height="34" fill="#fff" opacity=".3"/>${keys}</g><path d="M150 84h40m-12-12 12 12-12 12" stroke="#f07800" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(210 14)"><rect x="5" y="6" width="72" height="128" rx="14" fill="#000" opacity=".12"/><rect width="72" height="128" rx="14" fill="#14161a"/><rect x="6" y="10" width="60" height="106" rx="6" fill="#0f8b8d"/>${[...Array(9)].map((_,i)=>`<rect x="${13+(i%3)*17}" y="${20+Math.floor(i/3)*17}" width="12" height="12" rx="3" fill="${['#ffd23f','#ff6b6b','#fff','#7ee0a0','#9ad0ff','#ffb46b','#fff','#c9a6ff','#ffd23f'][i]}"/>`).join('')}<rect x="6" y="10" width="30" height="106" fill="#fff" opacity=".1"/></g>`,
+apple:`<rect width="360" height="170" fill="#ece6ff"/><circle cx="60" cy="40" r="56" fill="#ddd3ff"/><rect y="132" width="360" height="38" fill="#cfc3f7"/><g transform="translate(110 18)"><rect x="6" y="6" width="140" height="112" rx="14" fill="#000" opacity=".1"/><rect width="140" height="112" rx="14" fill="#ece5d6"/><rect x="14" y="12" width="112" height="76" rx="8" fill="#2b2b6b"/><rect x="24" y="22" width="50" height="34" rx="3" fill="#ffd23f"/><rect x="60" y="40" width="54" height="38" rx="3" fill="#9ad0ff"/><rect x="24" y="22" width="50" height="7" fill="#d9a400"/><rect x="60" y="40" width="54" height="7" fill="#5b95d6"/><rect x="40" y="112" width="60" height="12" fill="#d4ccbb"/></g><rect x="96" y="140" width="168" height="18" rx="5" fill="#ece5d6"/>${[...Array(10)].map((_,i)=>`<rect x="${104+i*16}" y="144" width="12" height="9" rx="2" fill="#cfc7b6"/>`).join('')}`,
+lego:`<rect width="360" height="170" fill="#fff1dd"/><circle cx="300" cy="44" r="54" fill="#ffe2b8"/><rect y="140" width="360" height="30" fill="#ffd9a6"/>${[["#e5384f",90,100,120],["#1f6fe5",210,100,90],["#14a35b",120,60,110],["#ffd23f",160,20,70]].map(([c,x,y,w])=>`<rect x="${x+5}" y="${y+6}" width="${w}" height="40" rx="8" fill="#000" opacity=".1"/><rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="9" rx="4" fill="#fff" opacity=".3"/>`).join('')}`,
+kodak:`<rect width="360" height="170" fill="#e3eeff"/><circle cx="62" cy="46" r="52" fill="#cfe0ff"/><rect y="138" width="360" height="32" fill="#c3d6f7"/><g transform="translate(76 40)"><rect x="5" y="6" width="130" height="86" rx="12" fill="#000" opacity=".1"/><rect width="130" height="86" rx="12" fill="#2b2f36"/><rect x="18" y="-12" width="34" height="16" rx="4" fill="#2b2f36"/><circle cx="65" cy="46" r="30" fill="#5a6270"/><circle cx="65" cy="46" r="20" fill="#1b1d22"/><circle cx="58" cy="39" r="6" fill="#fff" opacity=".5"/><rect x="100" y="12" width="18" height="10" rx="3" fill="#ffd23f"/></g><g transform="translate(222 50)"><rect width="110" height="70" rx="6" fill="#151515"/>${[...Array(5)].map((_,i)=>`<rect x="${8+i*21}" y="6" width="10" height="8" fill="#e3eeff"/><rect x="${8+i*21}" y="56" width="10" height="8" fill="#e3eeff"/>`).join('')}<rect x="10" y="20" width="40" height="30" fill="#ffd27a"/><rect x="58" y="20" width="40" height="30" fill="#ffd27a" opacity=".6"/></g>`,
+blockbuster:`<rect width="360" height="170" fill="#ffe3ec"/><rect y="138" width="360" height="32" fill="#f7c3d4"/><rect x="40" y="20" width="280" height="12" rx="4" fill="#b98a6b"/><rect x="40" y="76" width="280" height="12" rx="4" fill="#b98a6b"/>${[...Array(14)].map((_,i)=>`<rect x="${46+i*19}" y="34" width="16" height="42" rx="2" fill="${['#1f6fe5','#e5384f','#14a35b','#ffd23f','#6a4cff','#f07800','#2b2f36'][i%7]}"/>`).join('')}<g transform="translate(110 92)"><rect x="5" y="5" width="140" height="62" rx="8" fill="#000" opacity=".1"/><rect width="140" height="62" rx="8" fill="#1b1b1b"/><rect x="14" y="8" width="112" height="20" rx="3" fill="#f4f1ea"/><circle cx="46" cy="44" r="11" fill="#3a3a3a"/><circle cx="94" cy="44" r="11" fill="#3a3a3a"/><circle cx="46" cy="44" r="4" fill="#f4f1ea"/><circle cx="94" cy="44" r="4" fill="#f4f1ea"/></g>`};
+Object.assign(ILL,{
+youtube:BGS('#e3f4e6','#c7e8cd')+SH(90,24,180,110,12)+'<rect x="90" y="24" width="180" height="110" rx="12" fill="#2b2f36"/><rect x="100" y="34" width="160" height="86" rx="6" fill="#3a7d44"/><circle cx="180" cy="77" r="26" fill="#fff"/><path d="M172 64 194 77 172 90Z" fill="#3a7d44"/><rect x="70" y="134" width="220" height="10" rx="4" fill="#5a6270"/>',
+newcoke:BGS('#fde4e6','#f8c6cb')+[[110,'#c62839'],[200,'#b9c0c8']].map(([x,c])=>SH(x,30,62,104,14)+`<rect x="${x}" y="30" width="62" height="104" rx="14" fill="${c}"/><rect x="${x}" y="62" width="62" height="26" fill="#fff" opacity=".85"/><rect x="${x+8}" y="36" width="10" height="92" rx="5" fill="#fff" opacity=".25"/>`).join('')+'<path d="M180 40l4 8 8 2-8 3-4 8-4-8-8-3 8-2z" fill="#ffd23f"/>',
+insta:BGS('#fbe4f4','#f3c4e6')+SH(140,14,82,130,14)+'<rect x="140" y="14" width="82" height="130" rx="14" fill="#14161a"/>'+[...Array(9)].map((_,i)=>`<rect x="${148+(i%3)*23}" y="${26+Math.floor(i/3)*23}" width="20" height="20" rx="3" fill="${['#ffd23f','#ff6b6b','#9ad0ff','#7ee0a0','#c9a6ff','#ffb46b','#fff','#ff9ad5','#9be7e9'][i]}"/>`).join(''),
+yahoo:BGS('#efe6f7','#dccbee')+SH(60,40,240,96,10)+'<rect x="60" y="40" width="240" height="96" rx="10" fill="#fffdf5"/><rect x="76" y="56" width="90" height="10" rx="4" fill="#cfc7b6"/><rect x="76" y="110" width="120" height="4" fill="#cfc7b6"/><text x="284" y="98" text-anchor="end" font-family="Lilita One,Arial Black,sans-serif" font-size="34" fill="#5b2c83">$44.6B</text>',
+prime:BGS('#dff3ec','#bfe6d8')+SH(50,60,120,78,8)+'<rect x="50" y="60" width="120" height="78" rx="8" fill="#c8935f"/><rect x="50" y="60" width="120" height="16" fill="#b07c49"/><rect x="102" y="60" width="16" height="78" fill="#e2c7a3"/>'+SH(196,56,130,70,10)+'<rect x="196" y="56" width="92" height="70" rx="8" fill="#0b6e4f"/><path d="M288 76h22l16 22v28h-38z" fill="#13926a"/><rect x="294" y="82" width="18" height="16" rx="3" fill="#cdeee3"/><circle cx="226" cy="128" r="13" fill="#2b2f36"/><circle cx="304" cy="128" r="13" fill="#2b2f36"/>',
+coffee:BGS('#f6ebe0','#ead5bf')+SH(90,40,72,98,10)+'<path d="M90 40h72l-8 98h-56z" fill="#fff"/><rect x="86" y="30" width="80" height="16" rx="6" fill="#8a5a2b"/><rect x="95" y="76" width="62" height="26" fill="#c8935f"/>'+SH(200,44,120,70,10)+'<rect x="200" y="44" width="120" height="70" rx="10" fill="#e5384f"/><path d="M240 44 260 18 280 44" stroke="#5a6270" stroke-width="4" fill="none"/><text x="260" y="90" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" font-size="26" fill="#fff">CLOSED</text>',
+wii:BGS('#fde8dc','#f8cdb4')+SH(60,24,170,108,12)+'<rect x="60" y="24" width="170" height="108" rx="12" fill="#2b2f36"/><rect x="70" y="34" width="150" height="86" rx="6" fill="#9ad0ff"/><circle cx="145" cy="77" r="20" fill="#ffd23f"/>'+SH(258,36,34,110,14)+'<rect x="258" y="36" width="34" height="110" rx="14" fill="#fff"/><circle cx="275" cy="62" r="8" fill="#c2410c"/><rect x="268" y="84" width="14" height="6" rx="3" fill="#cfd4da"/><path d="M240 40c-8-10-8-22 0-32" stroke="#c2410c" stroke-width="4" fill="none" stroke-linecap="round"/>',
+qwikster:BGS('#f8e2ec','#efc3d6')+SH(60,50,110,74,6)+'<rect x="60" y="50" width="110" height="74" rx="6" fill="#fff"/><path d="M60 50l55 40 55-40" stroke="#cfc7b6" stroke-width="4" fill="none"/><circle cx="115" cy="100" r="16" fill="#e6e1f2"/><circle cx="115" cy="100" r="5" fill="#fff"/>'+SH(196,30,124,92,10)+'<rect x="196" y="30" width="124" height="92" rx="10" fill="#2b2f36"/><rect x="204" y="38" width="108" height="68" rx="5" fill="#9b2d5c"/><path d="M248 56 272 72 248 88Z" fill="#fff"/><path d="M175 87h14" stroke="#9b2d5c" stroke-width="5" stroke-dasharray="3 5" stroke-linecap="round"/>'});
+const SHAPE=['<path d="M14 2 26 24H2Z" fill="#fff"/>','<path d="M14 1 27 14 14 27 1 14Z" fill="#fff"/>','<circle cx="14" cy="14" r="12" fill="#fff"/>'];
+const star=f=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="${f?'#ffc21a':'#e6e1f2'}" stroke="${f?'#e09b00':'#d4cde6'}" stroke-width="1.2"/></svg>`;
+const starsFor=s=>s>=8?3:s>=5?2:s>=3?1:0;
+
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const d=new Date(),key=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`,todayKey=key(d);
+const t0=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const dayNo=Math.round((t0-new Date(2026,11,19))/864e5);
+const todayIdx=((dayNo%CASES.length)+CASES.length)%CASES.length;
+const FROZE={t:"Out of time",s:0,badge:"Froze in the boardroom",note:""};
+const pick=(c,p)=>p===-1?FROZE:c.opts[p];
+
+let S={picks:{},days:[]},keep=false,timer=null,view='intro';document.body.classList.remove('playing');
+try{if(localStorage.getItem('thecall-ok')==='1'){keep=true;const v=JSON.parse(localStorage.getItem('thecall')||'null');if(v&&v.picks)S={...S,...v}}}catch(e){}
+const save=()=>{if(!keep)return;try{localStorage.setItem('thecall',JSON.stringify(S))}catch(e){}};
+const setBg=c=>{document.body.style.backgroundColor=c};
+const streak=()=>{const set=new Set(S.days);let n=0;for(let i=set.has(todayKey)?0:1;;i++){if(set.has(key(new Date(t0-i*864e5))))n++;else break}return n};
+const total=()=>Object.keys(S.picks).reduce((a,id)=>{const c=CASES.find(x=>x.id===id);return a+(c?pick(c,S.picks[id]).s:0)},0);
+const nPlayed=()=>Object.keys(S.picks).filter(id=>CASES.some(c=>c.id===id)).length;
+
+/* sound */
+let AC=null,master=null,on=true,musT=null,bar=0;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();if(!master){master=AC.createGain();master.gain.value=.55;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;const dl=AC.createDelay();dl.delayTime.value=.33;const fb=AC.createGain();fb.gain.value=.25;master.connect(lp);lp.connect(AC.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}return AC}catch(e){return null}}
+function tone(f,t,dur,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+const CH=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]],PAT=[0,2,1,3,2,1,3,1];
+function playBar(){if(!on||!AC)return;const t=AC.currentTime+.05,e=.33,ch=CH[bar%4];tone(ch[0]/2,t,1.2,'sine',.16);tone(ch[0]/2,t+4*e,1.2,'sine',.12);PAT.forEach((p,i)=>tone(ch[p],t+i*e,.35,'triangle',.07));bar++}
+function music(){if(!on||!ac())return;if(musT)return;playBar();musT=setInterval(playBar,8*330)}
+function hush(){if(musT){clearInterval(musT);musT=null}}
+function sfx(k){if(!on||!ac())return;const t=AC.currentTime+.02;
+if(k==='tap')tone(880,t,.12,'sine',.14);
+if(k==='tick')tone(1320,t,.06,'square',.03);
+if(k==='win')[523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,t+i*.09,.4,'triangle',.16));
+if(k==='ok')[523.3,659.3].forEach((f,i)=>tone(f,t+i*.12,.4,'triangle',.14));
+if(k==='lose')[392,311.1,261.6].forEach((f,i)=>tone(f,t+i*.16,.45,'triangle',.13))}
+const sndIcon=()=>on?'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* players */
+const AV=[['#e5384f','M14 2 26 24H2Z'],['#1f6fe5','M14 1 27 14 14 27 1 14Z'],['#14a35b','M14 2a12 12 0 1 0 .01 0Z'],['#f07800','M3 3H25V25H3Z'],['#6a4cff','M14 1l3.6 8 8.4.8-6.4 5.6 2 8.6L14 19.6 6.4 24l2-8.6L2 9.8l8.4-.8Z'],['#0f8b8d','M8 2H20L27 14 20 26H8L1 14Z'],['#e8336a','M10 2H18V10H26V18H18V26H10V18H2V10H10Z'],['#2b2f36','M2 24 14 4 26 24Z']];
+const emb=(i,s=44)=>{const a=AV[((i|0)%8+8)%8];return`<svg width="${s}" height="${s}" viewBox="-4 -4 36 36" aria-hidden="true"><rect x="-4" y="-4" width="36" height="36" rx="9" fill="${a[0]}"/><path d="${a[1]}" fill="#fff" transform="translate(4 4) scale(.72)"/></svg>`};
+const ADJ=['Bold','Swift','Calm','Sharp','Lucky','Brave','Quiet','Clever','Steady','Daring','Wise','Rapid'],NOUN=['Falcon','Tiger','Otter','Fox','Owl','Bison','Heron','Lynx','Panda','Wolf','Hawk','Badger'];
+const rname=()=>ADJ[Math.random()*12|0]+' '+NOUN[Math.random()*12|0]+' '+(10+Math.random()*90|0);
+let DB=null,UID=null,me=null,joined=false,board=[],lbState='loading',draft={name:rname(),av:Math.random()*8|0};
+async function push(){if(!DB||!UID||!joined)return;try{await DB.doc('players/'+UID).set({name:me.name,av:me.av,score:total(),games:nPlayed(),picks:S.picks,daily:S.daily||null,t:Date.now()})}catch(e){}}
+
+const top=()=>`<div class="top"><span class="logo">Verdict<b>ly</b></span><span class="chips"><button class="chip" id="snd" aria-label="Sound">${sndIcon()}</button>${DB?`<button class="chip" id="lbb" aria-label="Leaderboard"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-9h4v9" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Top</button>`:''}<span class="chip" title="Day streak"><svg width="18" height="20" viewBox="0 0 18 22"><path d="M9 1c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-7 2-10z" fill="#ff9a2e"/><path d="M9 11c1 2 3 3 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z" fill="#ffd23f"/></svg>${streak()}</span></span></div>`;
+
+function stop(){if(timer){clearInterval(timer);timer=null}}
+
+function playerCard(){if(!DB||!UID)return'';
+const P=joined?me:draft;
+const maker=`<div class="prow2"><select id="sa" aria-label="First word">${ADJ.map(x=>`<option${x===nm(P.name).a?' selected':''}>${x}</option>`).join('')}</select><select id="sn" aria-label="Second word">${NOUN.map(x=>`<option${x===nm(P.name).n?' selected':''}>${x}</option>`).join('')}</select><button class="soft" id="rn">Surprise me</button></div><div class="embs">${AV.map((_,i)=>`<button class="eb${i===P.av?' on':''}" data-av="${i}" aria-label="Badge ${i+1}">${emb(i,38)}</button>`).join('')}</div>`;
+if(joined)return`<div class="player pop3"><div class="prow">${emb(me.av,52)}<div><b>${esc(me.name)}</b><span>${total()} points · ${nPlayed()} cases played</span></div></div><details${editing?' open':''} id="edit"><summary style="cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center">Change name or badge</summary>${maker}</details></div>`;
+return`<div class="player pop3"><div class="prow">${emb(draft.av,52)}<div><b>${esc(draft.name)}</b><span>Build your player name. No email, no sign-up.</span></div></div>${maker}<div class="prow2"><button class="big" id="join">Join the leaderboard</button></div></div>`}
+const nm=s=>{const a=String(s).split(' ');return{a:a[0],n:a[1],d:a[2]||String(10+Math.random()*90|0)}};
+let editing=false;
+function setName(n){if(joined){me.name=n;editing=true;push()}else draft.name=n;intro()}
+document.addEventListener('change',e=>{if(e.target.id==='sa'||e.target.id==='sn'){const cur=nm((joined?me:draft).name);setName(document.getElementById('sa').value+' '+document.getElementById('sn').value+' '+cur.d)}});
+
+function intro(){stop();view='intro';setBg('#2d1b69');const c=CASES[todayIdx],done=S.picks[c.id]!==undefined;
+app.innerHTML=`${top()}
+<section class="hero"><div class="fan">${CASES.slice(0,5).map((x,i)=>`<div class="fc" style="transform:rotate(${(i-2)*13}deg) translateY(${Math.abs(i-2)*10}px);animation-delay:${i*.06}s;z-index:${i===2?5:5-Math.abs(i-2)}"><i style="background:${x.col}"></i><b>${esc(x.year)}</b></div>`).join('')}</div>
+<h1 class="pop">Your verdict</h1><p class="pop2">Famous business moments. 3 choices. 30 seconds.</p>
+<button class="big pulse pop3" id="go">${!done?'Play today\'s case':nextCase(c)?'Play next case':'Play a random case'}</button><p class="small pop4">${LIMIT-used()} of ${LIMIT} calls left today · free to play</p></section>
+${playerCard()}
+<section class="shelf pop4"><h3>All cases</h3><div class="tiles">${CASES.map((x,i)=>{const p=S.picks[x.id];return`<button class="tile" data-id="${x.id}"><svg viewBox="0 0 360 170" style="display:block;width:100%;height:auto" aria-hidden="true">${ILL[x.id]}</svg><div><b>${esc(x.co)}</b><span>${esc(x.year)}${i===todayIdx?' · Today':''}</span><div class="stars">${p===undefined?'<span>Not played</span>':'★'.repeat(starsFor(pick(x,p).s))+'☆'.repeat(3-starsFor(pick(x,p).s))}</div></div></button>`}).join('')}</div></section>
+<div id="keep" class="small"></div>
+<details class="small"><summary>About, privacy and the small print</summary><p>Verdictly is a game for fun. Each story is a short, simplified retelling of widely published history, in our own words, and may leave things out or get details wrong. "Our guess" lines are imagination. Points are game points, not judgements of any person or company.</p><p>Not business, financial, legal or investment advice. Not affiliated with or endorsed by any company or person named. No email, no passwords, no cookies, no tracking. ${DB?'If you join the leaderboard, we keep only your made-up name, badge, points and choices, linked to your sign-in so you can come back; leave any time and it is deleted.':''} Music and sounds are made in your browser. Spot a mistake? Tell us and we will fix it.</p></details>`;
+keepUI()}
+
+const LIMIT=5;const used=()=>S.daily&&S.daily.d===todayKey?S.daily.n|0:0;
+function limitScreen(){stop();view='limit';document.body.classList.add('playing');setBg('#2d1b69');const m=new Date(t0.getTime()+864e5)-new Date();const h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);
+app.innerHTML=`${top()}<div class="res pop"><div class="bigstars">${star(1)}${star(1)}${star(1)}</div><div class="badge">That's your 5 calls for today</div><p>New calls unlock in ${h} h ${mi} min. Come back tomorrow for 5 more.</p></div><div class="btns"><button class="big" id="lbb">See the leaderboard</button><button class="soft" id="home">Back to start</button></div>`;window.scrollTo({top:0})}
+function play(c,rep){if(used()>=LIMIT){limitScreen();return}stop();view='play';document.body.classList.add('playing');setBg(c.col);let left=30;
+app.innerHTML=`${top()}
+<div class="qhead"><span>${esc(c.co)}</span><span class="secs" id="sec">30</span></div>
+<div class="timer" id="tm"><i id="tb"></i></div>
+<div class="qcard pop"><svg class="scene" viewBox="0 0 360 170" aria-hidden="true">${ILL[c.id]}</svg><div class="qbody"><span class="who">${esc(c.role)}</span><span class="year">${esc(c.year)}</span><p>${esc(c.brief)}</p></div></div>
+<h2 class="ask pop2">${esc(c.ask)}</h2>
+<div class="ans">${c.opts.map((o,i)=>`<button class="a a${i} pop${i+2}" data-i="${i}"><span class="sh">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+<button class="ghost" id="home">Back</button>`;
+const tb=document.getElementById('tb'),sec=document.getElementById('sec'),tm=document.getElementById('tm');
+timer=setInterval(()=>{left--;sec.textContent=left;tb.style.width=(left/30*100)+'%';if(left<=10){tm.classList.add('hot');sfx('tick')}if(left<=0)decide(c,-1,rep)},1000);
+app.querySelectorAll('.a').forEach(b=>b.onclick=()=>{sfx('tap');decide(c,+b.dataset.i,rep)});
+window.scrollTo({top:0})}
+
+function decide(c,p,rep){stop();S.daily={d:todayKey,n:used()+1};save();if(rep){push();reveal(c,true,p);return}S.picks[c.id]=p;if(!S.days.includes(todayKey))S.days.push(todayKey);save();push();reveal(c,true)}
+const nextCase=c=>{const i=CASES.indexOf(c);return CASES.find((x,j)=>j>i&&S.picks[x.id]===undefined)||CASES.find(x=>S.picks[x.id]===undefined)};
+
+function confetti(){const cols=['#ffd23f','#e5384f','#1f6fe5','#14a35b','#fff','#ff9a2e'];for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%6];e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+
+function reveal(c,fresh,rp){stop();view='reveal';document.body.classList.add('playing');setBg(c.col);const p=rp!==undefined?rp:S.picks[c.id],o=pick(c,p),real=c.opts.findIndex(x=>x.real),n=starsFor(o.s);
+const msg=p===-1?`Time ran out. They chose ${'ABC'[real]}.`:p===real?'You made the same call they did.':`They chose ${'ABC'[real]}.`;
+app.innerHTML=`${top()}
+<div class="paper pop"><div class="mast"><b>The Daily Verdict</b><span>${esc(c.hy)} · retold for fun</span></div><div class="head">${esc(c.head)}</div><p>${esc(c.after[c.after.length-1][1])}</p></div>
+<div class="res pop2"><div class="bigstars">${[0,1,2].map(i=>`<span style="animation-delay:${.3+i*.15}s;display:block">${star(i<n)}</span>`).join('')}</div><div class="badge">${esc(o.badge)}</div><div class="pts">+${o.s} points</div><p>${msg}</p></div>
+<h3 class="lil" style="font-size:26px">How the story went</h3>
+<div class="steps">${c.after.map((e,i)=>`<div class="st pop${Math.min(i+2,4)}"><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div>`).join('')}</div>
+<p class="lesson pop4">${esc(c.lesson)}</p>
+<p class="small" style="text-align:center">${used()>=LIMIT?'That was your last call today. Back tomorrow for 5 more.':`${LIMIT-used()} of ${LIMIT} calls left today`}</p>${rp!==undefined?'<p class="small" style="text-align:center">Practice round. Your first score stays on the board.</p>':''}<div class="btns"><button class="big" id="next">${nextCase(c)?'Next case':'Play a random case'}</button><button class="soft" id="again">Play again</button></div><button class="soft" id="share">Share score</button>
+<pre class="sharebox" id="sbox" hidden></pre>
+<button class="ghost" id="home">Back to start</button>
+<details class="small"><summary>See all three paths</summary><div class="paths">${c.opts.map((x,i)=>`<div class="pt${x.real?' real':''}${i===p?' me':''}"><b>${'ABC'[i]}. ${esc(x.badge)} · ${x.s} pts</b><span>${x.real?'What they chose. ':''}${i===p?'Your call. ':''}${esc(x.note)}</span></div>`).join('')}</div></details>
+<p class="small">Retold for fun, simplified, not advice. Read more: <a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(c.co)} history</a></p>`;
+if(fresh){sfx(n>=3?'win':n>=2?'ok':'lose');if(n>=3)confetti()}
+document.getElementById('share').onclick=async e=>{const t=`Verdictly · ${c.co} ${c.year}\n${'⭐'.repeat(n)}${'▫️'.repeat(3-n)} ${o.badge} · ${o.s} pts`;const box=document.getElementById('sbox');box.textContent=t;box.hidden=false;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied!'}catch(err){e.target.textContent='Copy the text below'}};
+document.getElementById('next').onclick=()=>{const nx=nextCase(c);if(nx)play(nx);else{const o2=CASES.filter(x=>x!==c);play(o2[Math.random()*o2.length|0],true)}};
+document.getElementById('again').onclick=()=>play(c,S.picks[c.id]!==undefined);
+window.scrollTo({top:0})}
+
+function lb(){stop();view='lb';document.body.classList.add('playing');setBg('#2d1b69');const rows=board.filter(r=>typeof r.name==='string');const t3=rows.slice(0,3);
+const pod=t3.length?`<div class="pod">${[1,0,2].map(k=>{const r=t3[k];if(!r)return'<div></div>';return`<div>${emb(r.av,48)}<span class="nm">${esc(r.name)}</span><div class="blk" style="height:${[110,80,60][k]}px">${k+1}</div></div>`}).join('')}</div>`:'';
+app.innerHTML=`${top()}<h2 class="ask">Top players</h2>${pod}
+<div class="list">${lbState==='off'?'<p>The leaderboard is not available here.</p>':lbState==='loading'?'<p>Loading…</p>':!rows.length?'<p>No one is on the board yet. Play a case and be the first.</p>':rows.map((r,i)=>`<div class="lr${r.id===UID?' you':''}"><span class="rk">${i+1}</span>${emb(r.av,36)}<span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><span class="sc">${Number(r.score)||0}</span></div>`).join('')}${lbState==='slow'?"<p>Can't reach the latest scores yet.</p>":''}</div>
+<div class="btns"><button class="big" id="home">Back to start</button>${joined?'<button class="soft" id="leave">Leave the board</button>':'<span></span>'}</div>
+<p class="small">Only made-up names, badges and game points. Top 50 by total points.</p>`;window.scrollTo({top:0})}
+
+function keepUI(){const k=document.getElementById('keep');if(!k)return;
+k.innerHTML=keep?'Your streak is saved in this browser. <button class="ghost" id="forget">Delete it</button>':'Your streak is not saved. <button class="ghost" id="remember">Save it in this browser</button>'}
+
+function refresh(){if(view==='intro')intro();else if(view==='lb')lb()}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='snd'){on=!on;if(on)music();else hush();b.innerHTML=sndIcon();return}
+if(b.id!=='snd')music();
+if(b.id==='go'){const c=CASES[todayIdx];if(S.picks[c.id]===undefined)play(c);else{const nx=nextCase(c);nx?play(nx):play(CASES[Math.random()*CASES.length|0],true)}}
+else if(b.classList.contains('tile')){const x=CASES.find(k=>k.id===b.dataset.id);sfx('tap');play(x,S.picks[x.id]!==undefined)}
+else if(b.id==='lbb')lb();
+else if(b.id==='home')intro();
+else if(b.id==='rn'){sfx('tap');setName(rname())}
+else if(b.dataset.av!==undefined&&b.classList.contains('eb')){sfx('tap');if(joined){me.av=+b.dataset.av;editing=true;push()}else draft.av=+b.dataset.av;intro()}
+else if(b.id==='join'){me={...draft};joined=true;sfx('win');await push();intro()}
+else if(b.id==='leave'){try{await DB.doc('players/'+UID).delete()}catch(err){}joined=false;lb()}
+else if(b.id==='remember'){try{localStorage.setItem('thecall-ok','1');keep=true;save()}catch(err){}keepUI()}
+else if(b.id==='forget'){try{localStorage.removeItem('thecall');localStorage.removeItem('thecall-ok')}catch(err){}keep=false;keepUI()}});
+
+(async()=>{try{DB=await window.claude?.use?.('db');const U=await window.claude?.use?.('user');UID=U?await U.id():null}catch(e){}
+if(!DB){lbState='off';refresh();return}
+if(UID)DB.doc('players/'+UID).onSnapshot(s=>{if(s.exists){const d=s.data();joined=true;me={name:String(d.name||''),av:(d.av|0)%8};if(d.picks&&typeof d.picks==='object')S.picks={...d.picks,...S.picks};if(d.daily&&d.daily.d===todayKey&&(d.daily.n|0)>used())S.daily={d:todayKey,n:d.daily.n|0}}else joined=false;refresh()},()=>{});
+const tm=setTimeout(()=>{if(lbState==='loading'){lbState='slow';refresh()}},10000);
+DB.collection('players').orderBy('score','desc').limit(50).onSnapshot(q=>{board=q.docs.map(x=>({id:x.id,...x.data()}));if(!q.metadata.fromCache)clearTimeout(tm);lbState='ok';refresh()},()=>{clearTimeout(tm);lbState='off';refresh()})})();
+
+document.getElementById('cos').innerHTML=CASES.map(c=>`<span>${esc(c.co)}<i>${esc(c.year)}</i></span>`).join('');
+window.claude?.hot?.snapshot?.(()=>S);
+intro();
+}
+</script>
+</body>
+</html>
